@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  # Hocanın göreceği web servisimiz
+  web-blog-app:
+    build: .
+    container_name: spring-blog-container
+    ports:
+      - "8080:8080" # Bilgisayarın 8080 portu ile kutunun içindeki portu bağlar
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod

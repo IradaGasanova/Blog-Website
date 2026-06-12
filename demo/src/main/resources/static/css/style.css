@@ -1,135 +1,88 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* src/main/resources/static/css/style.css */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f9f9f9;
+    /* Arka planı derin koyu gece mavisi yaptık */
+    background-color: #0d1b2a;
+    /* Ana yazı renklerini pürüzsüz beyaz yaptık */
+    color: #f8f9fa;
+    margin: 0;
+    padding: 0;
 }
-
-/* --- Container --- */
-.container {
-    width: 85%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
 
 header {
-    background-color: #fff;
-    padding: 20px 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    /* Menü kısmını biraz daha açık bir koyu mavi tonu yaptık */
+    background-color: #1b263b;
+    padding: 25px;
+    text-align: center;
+    /* Altındaki ince çizgiyi parlak mavi/beyaz uyumuna getirdik */
+    border-bottom: 3px solid #00b4d8;
 }
 
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #2c3e50;
-    text-decoration: none;
-}
-
-.logo span {
-    color: #3498db;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
+nav {
+    margin-top: 12px;
 }
 
 nav a {
+    /* Link renklerini canlı ve estetik bir açık mavi yaptık */
+    color: #00b4d8;
     text-decoration: none;
-    color: #555;
-    font-weight: 500;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: color 0.3s ease;
 }
 
 nav a:hover {
-    color: #3498db;
+    /* Fareyle üzerine gelince pırıl pırıl beyaz parlayacak */
+    color: #ffffff;
 }
 
-
-.hero {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: #fff;
-    padding: 100px 0;
-    text-align: center;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 1.2rem;
-    max-width: 700px;
-    margin: 0 auto 40px;
-    opacity: 0.9;
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    /* Kartların arkasını lacivert tonlarında bir koyu mavi yaptık */
+    background-color: #14213d;
+    border-radius: 10px;
+    /* Sayfada havada duruyor hissi veren beyaz/gri gölgelendirme */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 30px;
-    background-color: #fff;
-    color: #764ba2;
+    /* Butonları tam bir okyanus mavisi yaptık */
+    background-color: #0077b6;
+    color: white;
+    padding: 10px 22px;
     text-decoration: none;
-    border-radius: 25px;
+    border-radius: 6px;
     font-weight: bold;
     transition: background-color 0.3s ease;
 }
 
 .btn:hover {
-    background-color: #e0e0e0;
+    /* Butonun üzerine gelindiğinde rengi biraz daha koyulaşacak */
+    background-color: #03045e;
 }
 
-
-.details {
-    padding: 60px 0;
-}
-
-.details h2 {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 40px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-
-.card {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    text-align: center;
-}
-
-.card h3 {
-    color: #3498db;
+.post-card {
+    /* Blog yazılarının durduğu küçük kutuları hafif parlayan koyu mavi yaptık */
+    background-color: #1e3a8a;
+    padding: 18px;
     margin-bottom: 15px;
+    /* Sol taraftaki şık çizgiyi neon mavi yaptık */
+    border-left: 5px solid #60a5fa;
+    border-radius: 6px;
 }
 
+.post-card h3 {
+    /* Blog başlıklarını net görünsün diye saf beyaz yaptık */
+    color: #ffffff;
+}
 
 footer {
-    background-color: #2c3e50;
-    color: #fff;
-    padding: 30px 0;
     text-align: center;
-    margin-top: 45px;
+    padding: 25px;
+    /* Alt yazıyı soft bir açık gri/beyaz tonu yaptık */
+    color: #a2a8d3;
+    font-size: 14px;
 }

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{project.title}">FitZone Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1 th:text="#{welcome.message}">FitZone'a Hoş Geldiniz</h1>
+    <nav>
+        <a href="/">🏠 Home</a> |
+        <a href="/about">ℹ️ About Us</a> |
+        <a href="/contact">📞 Contact</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div style="text-align: right;">
+        <a href="/?lang=en" style="color: #bbb;">English</a> |
+        <a href="/?lang=tr" style="color: #bbb;">Türkçe</a>
+    </div>
+
+    <h2>🏋️‍♂️ Latest Training & Nutrition Blogs</h2>
+    <p>Your ultimate destination for fitness tips, workout routines, and healthy recipes.</p>
+
+    <hr style="border-color: #444;">
+
+    <div th:each="post : ${posts}" class="post-card">
+        <h3 th:text="${post.title}" style="color: #ff4500; margin-top: 0;">Blog Title</h3>
+        <p th:text="${post.content}">Blog Content goes here...</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 FitZone Gym Management System. All Rights Reserved.</p>
+</footer>
+
+<div class="container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <span>👤 Active User: <strong style="color: #60a5fa;">admin</strong></span>
+        </div>
+        <div>
+            <a href="/?lang=en" style="color: #bbb; text-decoration: none;">English</a> |
+            <a href="/?lang=tr" style="color: #bbb; text-decoration: none;">Türkçe</a>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+        <div style="flex: 1; background: #1b263b; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #00b4d8;">
+            <h4 style="margin: 0; color: #a2a8d3;">Total Members</h4>
+            <p style="font-size: 24px; font-weight: bold; margin: 5px 0; color: #ffffff;">1,240</p>
+        </div>
+        <div style="flex: 1; background: #1b263b; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #00b4d8;">
+            <h4 style="margin: 0; color: #a2a8d3;">Active Trainers</h4>
+            <p style="font-size: 24px; font-weight: bold; margin: 5px 0; color: #ffffff;">18</p>
+        </div>
+        <div style="flex: 1; background: #1b263b; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #00b4d8;">
+            <h4 style="margin: 0; color: #a2a8d3;">Daily Attendance</h4>
+            <p style="font-size: 24px; font-weight: bold; margin: 5px 0; color: #ffffff;">85%</p>
+        </div>
+    </div>
+
+    ```
+
+    ---
+
+    ### 📝 2. HAMLE: Arayüze "Yeni Antrenman Programı Ekleme" Formu Koymak
+
+    Projede bir `POST` (veri ekleme) metodu var ama bunu sadece tarayıcıdan elle yazarak tetikleyebiliyorduk. Şimdi ana sayfanın en altına harika bir HTML formu ekleyelim. Eğitmenler (Adminler) site üzerinden yeni bir antrenman/beslenme yazısı yazıp butona basınca veri tabanına kaydedebilsin!
+
+    **`index.html`** dosyasının en altına (bütün blog listelerinin bittiği, `</div>` kapanışından hemen önce) şu formu ekle:
+
+```html
+<hr style="border-color: #444; margin: 40px 0;">
+
+<div style="background-color: #1b263b; padding: 20px; border-radius: 8px; border: 1px solid #00b4d8;">
+    <h3 style="color: #00b4d8; margin-top: 0;">🏋️‍♂️ Trainer Panel: Add New Fitness Routine</h3>
+    <p style="font-size: 14px; color: #a2a8d3;">This section is secured. Only users with ADMIN privileges can successfully broadcast new routines.</p>
+
+    <form action="/api/posts/create" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="text" name="title" placeholder="Routine Title (e.g., Push Day Guide)" required
+               style="padding: 10px; background: #0d1b2a; border: 1px solid #334155; color: white; border-radius: 4px;">
+
+        <textarea name="content" rows="4" placeholder="Write workout details or nutrition tips here..." required
+                  style="padding: 10px; background: #0d1b2a; border: 1px solid #334155; color: white; border-radius: 4px; resize: none;"></textarea>
+
+        <button type="submit" class="btn" style="border: none; cursor: pointer; align-self: flex-start;">🚀 Publish Routine</button>
+    </form>
+</div>
+
+</body>
+</html>

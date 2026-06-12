@@ -2,15 +2,13 @@ package com.example.demo;
 
 import com.example.demo.model.Post;
 import com.example.demo.repository.PostRepository;
-import jakarta.validation.Valid;
-import org.springframework.context.MessageSource;
-import org.springframework.context.i18n.LocaleContextHolder;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
@@ -19,50 +17,53 @@ import java.util.List;
 public class BlogController {
 
     private final PostRepository postRepository;
-    private final MessageSource messageSource;
 
-    public BlogController(PostRepository postRepository, MessageSource messageSource) {
+    public BlogController(PostRepository postRepository) {
         this.postRepository = postRepository;
-        this.messageSource = messageSource;
     }
 
+    // 1. ANA SAYFA: Spor salonu bloglarının listelendiği ana ekranı açar
     @GetMapping("/")
-    @ResponseBody
+    @Cacheable(value = "postsCache")
     public String index(Model model) {
-        java.util.Locale currentLocale = LocaleContextHolder.getLocale();
-        String welcome = messageSource.getMessage("welcome.message", null, currentLocale);
-        String title = messageSource.getMessage("project.title", null, currentLocale);
-
-        return "<h1>" + title + "</h1>" +
-                "<p>" + welcome + "</p>" +
-                "<hr>" +
-                "<p>Dil değiştirmek için aşağıdaki linklere tıklayabilirsiniz:</p>" +
-                "<a href='/?lang=tr'>Türkçe Yap</a> | <a href='/?lang=en'>İngilizce Yap</a>" +
-                "<br><br><a href='/api/posts'>REST API Verilerini Gör (Ders 6)</a>";
+        model.addAttribute("posts", postRepository.findAll());
+        return "index"; // index.html sayfasına yönlendirir
     }
 
+    // 2. HAKKIMIZDA: FitZone hakkında bilgi veren sayfayı açar
+    @GetMapping("/about")
+    public String aboutPage() {
+        return "about"; // about.html sayfasına yönlendirir
+    }
+
+    // 3. İLETİŞİM: Adres ve e-posta bilgilerini gösteren sayfayı açar
+    @GetMapping("/contact")
+    public String contactPage() {
+        return "contact"; // contact.html sayfasına yönlendirir
+    }
+
+    // 4. API ENDPOINT: Hocanın istediği ham verileri (JSON) listeler
     @GetMapping("/api/posts")
     @ResponseBody
     public List<Post> getAllPostsApi() {
         return postRepository.findAll();
     }
 
-    /**
-     * DERS 10: Veri Doğrulama (Validation) Metodu
-     * Dışarıdan yeni bir blog yazısı eklemek istendiğinde çalışır.
-     * @Valid komutu yukarıda Post sınıfına yazdığımız kuralları denetler.
-     */
-    @PostMapping("/api/posts")
-    @ResponseBody
-    public String createPost(@Valid @RequestBody Post post, BindingResult result) {
-        // Eğer kurallara uymayan bir durum varsa (örneğin başlık boşsa)
-        if (result.hasErrors()) {
-            // İlk bulduğu hatanın mesajını ekrana döndürür
-            return "Veri Doğrulama Hatası: " + result.getFieldError().getDefaultMessage();
-        }
+    // 5. YENİ FORMDAN GELEN VERİ KAYDI: Eğitmen panelinden gönderilen yeni antrenmanları kaydeder
+    @PostMapping("/api/posts/create")
+    @CacheEvict(value = "postsCache", allEntries = true) // Yeni yazı gelince önbelleği temizler
+    public String createPost(@RequestParam("title") String title,
+                             @RequestParam("content") String content) {
 
-        // Veri kurallara uygunsa veritabanına kaydet
-        postRepository.save(post);
-        return "Blog yazısı başarıyla veritabanına kaydedildi!";
+        // Formdan gelen başlık ve içeriği alıp yeni bir blog yazısı oluşturuyoruz
+        Post newPost = new Post();
+        newPost.setTitle(title);
+        newPost.setContent(content);
+
+        // Veri tabanına kaydediyoruz
+        postRepository.save(newPost);
+
+        // İşlem bitince kullanıcıyı beyaz bir ekrana atmıyor, otomatik olarak ana sayfaya geri döndürüyor!
+        return "redirect:/";
     }
 }
